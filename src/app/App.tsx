@@ -8,6 +8,9 @@ import { Footer } from "./components/Footer";
 export default function App() {
   return (
     <div className="min-h-screen bg-white">
+      <div className="bg-blue-50 border-b border-blue-100 px-4 py-2 text-center text-xs text-blue-900">
+        Concept UX • Date demonstrative • Nu este un portal oficial al instituțiilor publice
+      </div>
       <Header />
       <main>
         <Hero />
