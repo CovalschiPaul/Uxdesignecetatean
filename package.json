@@ -1,5 +1,5 @@
 {
-  "name": "@figma/my-make-file",
+  "name": "ecetatean-public-services-ux-concept",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -86,5 +86,6 @@
     "overrides": {
       "vite": "6.3.5"
     }
-  }
+  },
+  "description": "Early UX concept exploring Romanian public-service discovery and a citizen dashboard."
 }
