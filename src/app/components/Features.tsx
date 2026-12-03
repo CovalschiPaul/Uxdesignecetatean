@@ -86,43 +86,6 @@ export function Features() {
           })}
         </div>
 
-        {/* Stats Section */}
-        <div className="mt-16 pt-16 border-t border-gray-200">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold text-blue-600 mb-2">
-                2.5M+
-              </div>
-              <div className="text-sm sm:text-base text-gray-600">
-                Utilizatori Activi
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold text-blue-600 mb-2">
-                150+
-              </div>
-              <div className="text-sm sm:text-base text-gray-600">
-                Servicii Disponibile
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold text-blue-600 mb-2">
-                98%
-              </div>
-              <div className="text-sm sm:text-base text-gray-600">
-                Satisfacție Utilizatori
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold text-blue-600 mb-2">
-                24/7
-              </div>
-              <div className="text-sm sm:text-base text-gray-600">
-                Suport Disponibil
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <style>{`
