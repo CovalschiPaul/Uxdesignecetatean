@@ -119,9 +119,10 @@ export function CitizenDashboard() {
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
             Contul Tău de Cetățean
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-3">
             Gestionează toate serviciile, programările și documentele într-un singur loc
           </p>
+          <p className="text-xs font-medium text-blue-700 mb-6">Previzualizare demonstrativă · Toate înregistrările sunt fictive</p>
           <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
             Accesează Panoul Meu
           </Button>
