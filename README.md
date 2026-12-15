@@ -78,7 +78,7 @@ The next meaningful design iteration would test the main task paths with Romania
 
 ## Hosted preview
 
-A GitHub Pages deployment workflow is configured. The site is built with the repository subpath so Vite assets resolve correctly under the GitHub Pages project URL. Confirm the first successful deployment in Actions before sharing the preview link.
+A GitHub Pages deployment workflow is configured. Before running it, open **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**, then run **Deploy UX concept to GitHub Pages** from the Actions tab. The Vite build uses the repository subpath. Confirm the first successful deployment before sharing the preview link.
 
 ## Run locally
 
