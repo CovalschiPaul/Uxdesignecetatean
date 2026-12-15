@@ -17,8 +17,8 @@ type QuickServicesProps = { searchQuery: string; onClearSearch: () => void };
 export function QuickServices({ searchQuery, onClearSearch }: QuickServicesProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const normalizeSearch = (value: string) =>
-    value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("ro-RO");
-  const queryTokens = normalizeSearch(searchQuery).trim().split(/\\s+/).filter(Boolean);
+    value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("ro-RO");
+  const queryTokens = normalizeSearch(searchQuery).trim().split(/\s+/).filter(Boolean);
   const filteredServices = services.filter((service) => {
     const searchable = normalizeSearch([service.title, service.description, service.keywords].join(" "));
     return queryTokens.every((token) => searchable.includes(token));
