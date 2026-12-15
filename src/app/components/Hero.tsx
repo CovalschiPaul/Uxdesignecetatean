@@ -1,61 +1,55 @@
+import { useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 
-export function Hero() {
-  return (
-    <section className="relative bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 text-white overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
-      </div>
+type HeroProps = { onSearch: (query: string) => void };
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
-        <div className="max-w-3xl mx-auto text-center">
-          {/* Title */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+const popularSearches = ["Programare pașaport", "Plată taxe", "Certificat naștere"];
+
+export function Hero({ onSearch }: HeroProps) {
+  const [query, setQuery] = useState("");
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    onSearch(query.trim());
+    document.getElementById("servicii")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const choosePopularSearch = (term: string) => {
+    setQuery(term);
+    onSearch(term);
+    document.getElementById("servicii")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 text-white">
+      <div className="absolute inset-0 opacity-10" aria-hidden="true">
+        <div className="absolute left-0 top-0 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white blur-3xl" />
+        <div className="absolute bottom-0 right-0 h-96 w-96 translate-x-1/2 translate-y-1/2 rounded-full bg-white blur-3xl" />
+      </div>
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="mb-6 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
             Toate serviciile publice într-un singur loc
           </h1>
-
-          {/* Subtitle */}
-          <p className="text-lg sm:text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-            Accesează servicii guvernamentale online, programează întâlniri, plătește taxe și
-            solicită documente oficial, simplu și rapid.
+          <p className="mx-auto mb-10 max-w-2xl text-lg text-blue-100 sm:text-xl">
+            Descoperă serviciile de care ai nevoie și vezi ce informații ar trebui să pregătești înainte de a continua.
           </p>
-
-          {/* Search Bar */}
-          <div className="relative max-w-2xl mx-auto">
-            <div className="relative flex items-center bg-white rounded-2xl shadow-2xl overflow-hidden">
-              <Search className="absolute left-6 h-6 w-6 text-gray-400 pointer-events-none" />
-              <Input
-                type="text"
-                placeholder="Cu ce te putem ajuta astăzi?"
-                className="w-full pl-16 pr-4 py-6 text-lg text-gray-900 border-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-gray-400"
-              />
-              <Button
-                size="lg"
-                className="m-1.5 bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-xl"
-              >
-                Caută
-              </Button>
-            </div>
-
-            {/* Popular Searches */}
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              <span className="text-sm text-blue-100">Căutări populare:</span>
-              <button className="text-sm text-white hover:underline font-medium">
-                Programare pașaport
+          <form onSubmit={submitSearch} className="mx-auto flex max-w-2xl items-center overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <Search className="ml-6 h-6 w-6 shrink-0 text-gray-400" aria-hidden="true" />
+            <label htmlFor="service-search" className="sr-only">Caută un serviciu public</label>
+            <Input id="service-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)}
+              placeholder="Cu ce te putem ajuta astăzi?"
+              className="w-full border-0 px-4 py-6 text-lg text-gray-900 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0" />
+            <Button type="submit" size="lg" className="m-1.5 rounded-xl bg-blue-600 px-8 py-6 text-white hover:bg-blue-700">Caută</Button>
+          </form>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            <span className="text-sm text-blue-100">Căutări populare:</span>
+            {popularSearches.map((term) => (
+              <button key={term} type="button" onClick={() => choosePopularSearch(term)}
+                className="rounded px-1 text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+                {term}
               </button>
-              <span className="text-blue-300">•</span>
-              <button className="text-sm text-white hover:underline font-medium">
-                Plată taxe
-              </button>
-              <span className="text-blue-300">•</span>
-              <button className="text-sm text-white hover:underline font-medium">
-                Certificat naștere
-              </button>
-            </div>
+            ))}
           </div>
         </div>
       </div>

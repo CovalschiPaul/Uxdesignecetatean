@@ -60,7 +60,7 @@ This repository contains a front-end concept exported from Figma Make. It should
 
 - No backend, API, database or government-system integration.
 - No real account creation, sign-in or identity verification.
-- Search, service cards, account actions, payments, downloads and notifications are visual demonstrations; they do not complete real transactions.
+- Service search filters the six illustrative categories, popular searches prefill the query, and selecting a category reveals a non-transactional information panel. Account actions, payments, downloads and notifications remain visual demonstrations; they do not complete real transactions.
 - Dashboard content is hard-coded sample data and is not connected to a user.
 - No user interviews, usability study, accessibility audit or measured outcome is documented in this project.
 - The interface has not been validated against the requirements of a specific Romanian public institution.
