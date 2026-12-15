@@ -76,6 +76,10 @@ The next meaningful design iteration would test the main task paths with Romania
 - Radix UI / shadcn-style components
 - Lucide icons
 
+## Hosted preview
+
+A GitHub Pages deployment workflow is configured. The site is built with the repository subpath so Vite assets resolve correctly under the GitHub Pages project URL. Confirm the first successful deployment in Actions before sharing the preview link.
+
 ## Run locally
 
 Requires Node.js and npm.

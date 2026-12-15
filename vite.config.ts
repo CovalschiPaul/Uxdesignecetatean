@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import process from 'node:process'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -16,7 +17,11 @@ function figmaAssetResolver() {
   }
 }
 
+const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1] || 'Uxdesignecetatean'
+const base = process.env.GITHUB_ACTIONS === 'true' ? `/${repositoryName}/` : '/'
+
 export default defineConfig({
+  base,
   plugins: [
     figmaAssetResolver(),
     // The React and Tailwind plugins are both required for Make, even if
