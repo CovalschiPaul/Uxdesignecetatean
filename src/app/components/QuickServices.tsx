@@ -16,10 +16,14 @@ type QuickServicesProps = { searchQuery: string; onClearSearch: () => void };
 
 export function QuickServices({ searchQuery, onClearSearch }: QuickServicesProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const normalizedQuery = searchQuery.toLocaleLowerCase("ro-RO").trim();
-  const filteredServices = services.filter((service) =>
-    [service.title, service.description, service.keywords].join(" ").toLocaleLowerCase("ro-RO").includes(normalizedQuery)
-  );
+  const normalizeSearch = (value: string) =>
+    value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("ro-RO");
+  const queryTokens = normalizeSearch(searchQuery).trim().split(/\\s+/).filter(Boolean);
+  const filteredServices = services.filter((service) => {
+    const searchable = normalizeSearch([service.title, service.description, service.keywords].join(" "));
+    return queryTokens.every((token) => searchable.includes(token));
+  });
+  const normalizedQuery = queryTokens.join(" ");
   const selectedService = filteredServices.find((service) => service.id === selectedId);
   useEffect(() => { setSelectedId(null); }, [searchQuery]);
 
