@@ -65,7 +65,7 @@ This repository contains a front-end concept exported from Figma Make. It should
 - No user interviews, usability study, accessibility audit or measured outcome is documented in this project.
 - The interface has not been validated against the requirements of a specific Romanian public institution.
 
-The next meaningful design iteration would test the main task paths with Romanian citizens, validate the language and service taxonomy, and review accessibility before adding functionality.
+The next meaningful design iteration would test the main task paths with Romanian citizens, validate the language and service taxonomy, and review accessibility before adding functionality. A [task-based validation plan](docs/UX-VALIDATION.md) is included; it is a plan, not a record of completed research.
 
 ## Tech stack
 
