@@ -54,6 +54,10 @@ The current visual direction uses a restrained blue-led palette, white content s
 | Citizen dashboard | Appointment cards, request progress, notifications and document list |
 | Footer | Supporting navigation and project context |
 
+## Dependency security note
+
+The current dependency installation reports three high-severity npm audit advisories. This repository is an exploratory UX prototype, not a production service. Review the advisory details with `npm audit` before deployment beyond a portfolio preview; do not apply `npm audit fix --force` without checking compatibility.
+
 ## Current limitations
 
 This repository contains a front-end concept exported from Figma Make. It should be assessed as an interface exploration, not as a finished public-service product.
