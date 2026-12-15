@@ -1,14 +1,15 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 
-type HeroProps = { onSearch: (query: string) => void };
+type HeroProps = { searchQuery: string; onSearch: (query: string) => void };
 
 const popularSearches = ["Programare pașaport", "Plată taxe", "Certificat naștere"];
 
-export function Hero({ onSearch }: HeroProps) {
-  const [query, setQuery] = useState("");
+export function Hero({ searchQuery, onSearch }: HeroProps) {
+  const [query, setQuery] = useState(searchQuery);
+  useEffect(() => { setQuery(searchQuery); }, [searchQuery]);
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onSearch(query.trim());
