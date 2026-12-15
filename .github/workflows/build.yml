@@ -22,8 +22,6 @@ jobs:
       - name: Build production bundle
         run: npm run build
       - name: Install browser test dependencies
-        run: |
-          npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium
       - name: Run browser interaction tests
         run: npm run test:e2e

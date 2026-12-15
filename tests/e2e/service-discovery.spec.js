@@ -1,5 +1,4 @@
-"use strict";
-const { test, expect } = require("@playwright/test");
+import { test, expect } from "@playwright/test";
 test.beforeEach(async ({ page }) => { await page.goto("/"); });
 
 test("service search filters categories and shows explanatory details", async ({ page }) => {
