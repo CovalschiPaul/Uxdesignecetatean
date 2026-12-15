@@ -15,7 +15,7 @@ export default function App() {
       </div>
       <Header />
       <main>
-        <Hero onSearch={setServiceQuery} />
+        <Hero searchQuery={serviceQuery} onSearch={setServiceQuery} />
         <QuickServices searchQuery={serviceQuery} onClearSearch={() => setServiceQuery("")} />
         <Features />
         <CitizenDashboard />
